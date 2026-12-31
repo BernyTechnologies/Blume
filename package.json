@@ -1,0 +1,20 @@
+{
+  "name": "blume-platform",
+  "version": "2.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@blume/api",
+    "dev:web": "npm run dev --workspace=@blume/web",
+    "build": "npm run build --workspace=@blume/shared && npm run build --workspace=@blume/web && npm run build --workspace=@blume/api",
+    "start": "npm run start --workspace=@blume/api",
+    "typecheck": "npm run typecheck --workspace=@blume/shared && npm run typecheck --workspace=@blume/api && npm run typecheck --workspace=@blume/web"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
